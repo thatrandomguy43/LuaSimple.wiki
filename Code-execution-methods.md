@@ -3,6 +3,12 @@ LuaSimple provides 3 functions for executing code: DoFunction, DoFile and DoStri
 
 All 3 functions are protected calls, meaning that errors will not result in the entire program crashing, but merely in the return of control to C++. A stack traceback system from the Lua standard library is also used, generating error messages that contain information about the state of the Lua code at the time of the error. These are printed to cerr, but the code can be modified to do something else with the error string.
 
+The value returned by all of these functions is the status code returned by Lua, which is one of a few constants defined in luainclude/lua.h.
+
 ## DoFile
 ### `int LuaInstance::DoFile(const std::string& filepath)`
-Takes a string as input, which is the path to the file to be executed. The file name must include the .lua extension. The exact details of how the file path is used by the underlying Lua API is not explained in the Lua reference manual, and so this function may have some inconsistent behaviour across systems. The value returned is the status code returned by Lua, which is one of a few constants defined in luainclude/lua.h.
+Takes a string as input, which is the path to the file to be executed. The file name must include the .lua extension. The details of how the file path is used by the underlying Lua API is not explained in the Lua reference manual, and so this function may have some inconsistent behaviour across systems. 
+
+## DoString
+### `int LuaInstance::DoString(const string& code)`
+Takes a string containing Lua code to be executed. Lua syntax does not require that any number of newlines or semicolons are used, but they can sometimes be needed to resolve ambiguous statements as intended, as detailed by the Lua documentation.
