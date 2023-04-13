@@ -15,4 +15,4 @@ Takes a string containing Lua code to be executed. Lua syntax does not require t
 
 ## DoFunction
 ### `LuaInstance::DoFunction(const lua_Function& function_object, const vector<lua_Value>& arguments)`
-Takes in a Lua function to execute alongside a vector of arguments to pass to the function. Arguments are passed in the order they are stored, so element 0 of the vector is the first argument, element 1 is the second and so on. Functions are stored in an opaque bytecode format rather than text, so functions cannot be used as an argument without first being defined by Lua code and retrieved.
+Takes in a Lua function to execute alongside a vector of arguments to pass to the function. Arguments are passed in the order they are stored, so element 0 of the vector is the first argument, element 1 is the second and so on. Functions are stored in an opaque bytecode format rather than text, so Lua function literals cannot be passed as an argument.
