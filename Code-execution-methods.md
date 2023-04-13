@@ -12,3 +12,7 @@ Takes a string as input, which is the path to the file to be executed. The file 
 ## DoString
 ### `int LuaInstance::DoString(const string& code)`
 Takes a string containing Lua code to be executed. Lua syntax does not require that any number of newlines or semicolons are used, but they can sometimes be needed to resolve ambiguous statements as intended, as detailed by the Lua documentation.
+
+## DoFunction
+### `LuaInstance::DoFunction(const lua_Function& function_object, const vector<lua_Value>& arguments)`
+Takes in a Lua function to execute alongside a vector of arguments to pass to the function. Arguments are passed in the order they are stored, so element 0 of the vector is the first argument, element 1 is the second and so on. Functions are stored in an opaque bytecode format rather than text, so functions cannot be used as an argument without first being defined by Lua code and retrieved.
