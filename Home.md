@@ -7,4 +7,4 @@ The wrapper consists primarily of a class known as LuaInstance, that contains an
 dwa
 
 ## Lua type classes
-Another header file is also included called LuaTypeClasses.hpp. This defines a few simple classes that represent Lua data types that lack an obvious counterpart in C++. It also includes a typedef for the std::variant used to represent a Lua value of unspecified type, which various functions in the wrapper both take as argument and return.
+Another header file is also included called LuaTypeClasses.hpp. This defines a few simple classes that represent Lua data types that lack a simple counterpart in C++. It also includes a typedef for the std::variant used to represent a Lua value of unspecified type, which various functions in the wrapper both take as argument and return.
