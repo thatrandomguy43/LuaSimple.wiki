@@ -8,8 +8,7 @@ Another header file is also included called LuaTypeClasses.hpp. This defines a f
 
 ## lua_Value typedef
 This type represents a Lua value of an unspecified type, and is defined as the following: `std::variant<nullptr_t, bool, void*, lua_Integer, lua_Number, std::string, std::shared_ptr<lua_Table>, lua_CFunction, lua_Function, lua_Userdata>`.
-| Month    | Savings |
-| -------- | ------- |
-| January  | $250    |
-| February | $80     |
-| March    | $420    |
+| First Header  | Second Header |
+| ------------- | ------------- |
+| Content Cell  | Content Cell  |
+| Content Cell  | Content Cell  |
