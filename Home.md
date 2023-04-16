@@ -22,7 +22,7 @@ This type represents a Lua value of an unspecified type, and is defined as the f
 | (full) userdata | lua_Userdata |
 | thread | Not Supported |
 
-### Typedefs
+### Other typedefs
 lua_Integer, lua_Number and lua_CFunction are all typedefs supplied by the Lua Library. lua_Integer and lua_Number are by default long long int and double respectively, but are intended to be customisable from within luainclude/luaconf.h. Exactly why they are this way is unclear, but it is presumably to allow avoiding more expensive 64-bit math on 32-bit systems. 
 
 Lua_CFunction is the type of function pointers to C functions that can be called from Lua. It is defined as `int(*)(lua_State*)`.
