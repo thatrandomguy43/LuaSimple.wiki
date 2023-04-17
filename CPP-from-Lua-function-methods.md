@@ -14,6 +14,7 @@ Returns the values given to it as the result of the function in Lua. The functio
 
 # Example
 This is then how a C++-from-Lua function should be structured, using here 1 argument and 1 return value:
+
 `int FunctionName(lua_State* pointer_from_lua){`
 
 `auto& lua_wrapper = LuaInstance::GetLuaData(pointer_from_lua, {LUA_TSTRING});`
