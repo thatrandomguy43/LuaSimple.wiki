@@ -9,4 +9,16 @@ The types vector is a list of Lua types the function should expect when taking a
 Arguments provided by Lua are loaded into the returned LuaInstance's lua_argument_values vector. They are placed in the order provided, with element 0 being the first. These are accessible for the whole duration of the function.
 
 ## ReturnResults
-### 
+### `int LuaInstance::ReturnResults(const vector<lua_Value>& values)`
+Returns the values given to it as the result of the function in Lua. The function gives the number of values it returns to Lua as its result, which is what Lua wants the C++ function to return. Therefore it can be used as a tail call like in the example provided below.
+
+# Example
+This is then how a C++-from-Lua function should be structured, using here 1 argument and 1 return value:
+`int FunctionName(lua_State* pointer_from_lua){
+auto& lua_wrapper = LuaInstance::GetLuaData(pointer_from_lua, {LUA_TSTRING});
+string some_text = get<string>(lua_wrapper.lua_argument_values[0]);
+//do stuff
+lua_Integer return_number = 20;
+return lua_wrapper.ReturnResults({return_number});
+}
+`
