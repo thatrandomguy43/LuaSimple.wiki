@@ -1,0 +1,1 @@
+The LuaSimple class uses the named metatables of the Lua auxilliary library to add metatables to
